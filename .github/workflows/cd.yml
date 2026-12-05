@@ -59,7 +59,11 @@ jobs:
 
   deploy:
     needs: build
+    # The reusable workflow declares top-level contents: read, which the
+    # caller must grant. Without it the run fails at startup with
+    # contents: none. pages and id-token are required to deploy.
     permissions:
+      contents: read
       pages: write
       id-token: write
     uses: simonerigoni/github/.github/workflows/cd.yml@7b7b4a8a6bfc5c676e58119d083bd1bf43a4dcb9 # v1.5
