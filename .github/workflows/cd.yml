@@ -72,6 +72,6 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    uses: simonerigoni/github/.github/workflows/cd.yml@7b7b4a8a6bfc5c676e58119d083bd1bf43a4dcb9 # v1.5
+    uses: simonerigoni/github/.github/workflows/cd.yml@82a2b5cb845def93ea53981bef86247ce12d6080 # v1.6
     with:
       pages: true
