@@ -168,7 +168,7 @@ This is the lineage graph of the project, with the same colors as in the dbt doc
 
 ![dbt lineage graph](images/dbt-dag.png)
 
-The dbt docs, with the interactive lineage graph, are published on GitHub Pages at [simonerigoni.github.io/dbt_hello_world](https://simonerigoni.github.io/dbt_hello_world/). The `CD` workflow in `.github/workflows/cd.yml` builds the project, generates the static docs and deploys them on every push to `main`.
+The dbt docs, with the interactive lineage graph, are published on GitHub Pages at [simonerigoni.github.io/dbt_hello_world](https://simonerigoni.github.io/dbt_hello_world/). The `CD` workflow in `.github/workflows/cd.yml` builds the project and generates the static docs on every push to `main`, then deploys them with the shared `cd.yml` workflow from [simonerigoni/github](https://github.com/simonerigoni/github).
 
 To browse the docs locally, run `uv run dbt-hello-world docs` from the root of the repository: it generates the same `target/static_index.html` file as the Pages workflow and opens it in the browser. Use `--no-open` to only write the file. From the `dbt_project` folder you can also run `uv run dbt docs generate` and then `uv run dbt docs serve` for the interactive docs, or `uv run dbt docs generate --static` and open `target/static_index.html`.
 
