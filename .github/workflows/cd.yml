@@ -5,9 +5,12 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Only one deployment at a time, without cancelling the one in progress
+# Do not use group: pages here. The reusable deploy-pages job already
+# uses that group (cancel-in-progress: false). Sharing the same group
+# between the caller workflow and the called job can stall or cancel
+# the run. This group only serializes this workflow's build job.
 concurrency:
-  group: pages
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 permissions:
@@ -56,15 +59,9 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+    uses: simonerigoni/github/.github/workflows/cd.yml@7b7b4a8a6bfc5c676e58119d083bd1bf43a4dcb9 # v1.5
+    with:
+      pages: true
