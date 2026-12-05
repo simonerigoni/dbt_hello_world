@@ -1,6 +1,6 @@
 # dbt Hello World
 
-[![CI](https://github.com/simonerigoni/dbt_hello_world/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/simonerigoni/dbt_hello_world/actions/workflows/ci.yml?query=branch%3Amain) [![Docs](https://github.com/simonerigoni/dbt_hello_world/actions/workflows/docs.yml/badge.svg?branch=main)](https://simonerigoni.github.io/dbt_hello_world/) [![License](https://img.shields.io/github/license/simonerigoni/dbt_hello_world)](LICENSE.md) [![Python](https://img.shields.io/badge/python-3.15-blue)](pyproject.toml) [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv) [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit) [![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen?logo=renovatebot)](https://renovatebot.com)
+[![CI](https://github.com/simonerigoni/dbt_hello_world/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/simonerigoni/dbt_hello_world/actions/workflows/ci.yml?query=branch%3Amain) [![CD](https://github.com/simonerigoni/dbt_hello_world/actions/workflows/cd.yml/badge.svg?branch=main)](https://simonerigoni.github.io/dbt_hello_world/) [![License](https://img.shields.io/github/license/simonerigoni/dbt_hello_world)](LICENSE.md) [![Python](https://img.shields.io/badge/python-3.15-blue)](pyproject.toml) [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv) [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit) [![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen?logo=renovatebot)](https://renovatebot.com)
 
 ## Introduction
 
@@ -168,7 +168,7 @@ This is the lineage graph of the project, with the same colors as in the dbt doc
 
 ![dbt lineage graph](images/dbt-dag.png)
 
-The dbt docs, with the interactive lineage graph, are published on GitHub Pages at [simonerigoni.github.io/dbt_hello_world](https://simonerigoni.github.io/dbt_hello_world/). The `Docs` workflow in `.github/workflows/docs.yml` builds the project, generates the static docs and deploys them on every push to `main`.
+The dbt docs, with the interactive lineage graph, are published on GitHub Pages at [simonerigoni.github.io/dbt_hello_world](https://simonerigoni.github.io/dbt_hello_world/). The `CD` workflow in `.github/workflows/cd.yml` builds the project, generates the static docs and deploys them on every push to `main`.
 
 To browse the docs locally, run `uv run dbt-hello-world docs` from the root of the repository: it generates the same `target/static_index.html` file as the Pages workflow and opens it in the browser. Use `--no-open` to only write the file. From the `dbt_project` folder you can also run `uv run dbt docs generate` and then `uv run dbt docs serve` for the interactive docs, or `uv run dbt docs generate --static` and open `target/static_index.html`.
 
