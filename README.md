@@ -30,9 +30,16 @@ The project also shows:
 - **Python models**: with dbt-duckdb they run inside DuckDB, and `dbt.ref` returns a DuckDB relation, so they need no pandas.
 - **Macro**: `safe_divide` divides and rounds, returning null when the denominator is 0. The gold model uses it for the average order value.
 
-## Software and libraries
+## Software and Libraries
 
-This project uses Python 3.15, [uv](https://docs.astral.sh/uv/), `dbt-core`, `dbt-duckdb` and `duckdb`. It is a Python package with the `src` layout, built with `uv_build`. For development it also uses `matplotlib` for the lineage graph and `sqlfluff` with `sqlfluff-templater-dbt` to lint the SQL.
+This project uses Python 3.15 and the most important packages are:
+
+- [uv](https://docs.astral.sh/uv/)
+- [dbt-core](https://www.getdbt.com/)
+- [dbt-duckdb](https://github.com/duckdb/dbt-duckdb)
+- [DuckDB](https://duckdb.org/)
+- [matplotlib](https://matplotlib.org/)
+- [SQLFluff](https://sqlfluff.com/) with `sqlfluff-templater-dbt`
 
 ## Data
 
