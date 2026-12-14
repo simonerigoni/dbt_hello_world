@@ -67,7 +67,7 @@ def test_write_uses_the_schema_of_the_samples(tmp_path: Path) -> None:
     """The generated files have the same header as the committed samples."""
     paths = generator.write(generator.generate(3, 5, loaded_at=LOADED_AT), tmp_path / "out")
     for path in paths:
-        sample = (config.DATA / path.name).read_text(encoding="utf-8").splitlines()[0]
+        sample = (config.DATA_FOLDER / path.name).read_text(encoding="utf-8").splitlines()[0]
         generated = path.read_text(encoding="utf-8").splitlines()
         assert generated[0] == sample
     assert len((tmp_path / "out" / config.RAW_ORDERS_FILE).read_text().splitlines()) == 6

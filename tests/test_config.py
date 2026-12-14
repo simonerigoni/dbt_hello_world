@@ -10,7 +10,7 @@ from dbt_hello_world import config
 CONSTANTS = [
     "ROOT",
     "DBT_PROJECT",
-    "DATA",
+    "DATA_FOLDER",
     "IMAGES",
     "GENERATED",
     "DATABASE_FILE",

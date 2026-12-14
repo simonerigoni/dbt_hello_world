@@ -25,7 +25,7 @@ def project_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
     target = root / "dbt_project"
     shutil.copytree(config.DBT_PROJECT, target, ignore=IGNORED)
     # The sources read the CSV files from ../data, relative to the dbt_project folder
-    shutil.copytree(config.DATA, root / "data")
+    shutil.copytree(config.DATA_FOLDER, root / "data")
     shutil.copy(config.ROOT / ".sqlfluff", root / ".sqlfluff")
     with runner.dbt_environment(target, root / "data", target / config.DATABASE_FILE):
         runner.invoke(["deps"])
@@ -118,7 +118,7 @@ def test_run_on_generated_data(project_dir: Path, tmp_path: Path) -> None:
 
 
 def test_default_data_uses_the_project_database(tmp_path: Path) -> None:
-    assert runner.database_for(config.DATA, tmp_path) == tmp_path / config.DATABASE_FILE
+    assert runner.database_for(config.DATA_FOLDER, tmp_path) == tmp_path / config.DATABASE_FILE
     assert runner.database_for(tmp_path) == tmp_path / config.DATABASE_FILE
 
 
