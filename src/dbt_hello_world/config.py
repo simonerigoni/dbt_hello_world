@@ -1,3 +1,6 @@
+# Config
+#
+# python -m dbt_hello_world.config
 """Shared constants of the dbt_hello_world package."""
 
 from datetime import date
@@ -6,7 +9,7 @@ from pathlib import Path
 # Paths. The package lives in src/dbt_hello_world, the repository root is two levels up.
 ROOT = Path(__file__).resolve().parents[2]
 DBT_PROJECT = ROOT / "dbt_project"
-DATA = ROOT / "data"
+DATA_FOLDER = ROOT / "data"
 IMAGES = ROOT / "images"
 # Generated data goes to the ignored temp folder, so the committed samples in data are kept.
 GENERATED = ROOT / "temp" / "data"
@@ -70,7 +73,7 @@ MANIFEST_SECTIONS = ["nodes", "sources", "semantic_models", "metrics", "exposure
 if __name__ == "__main__":
     print(f"{ROOT = }")
     print(f"{DBT_PROJECT = }")
-    print(f"{DATA = }")
+    print(f"{DATA_FOLDER = }")
     print(f"{IMAGES = }")
     print(f"{GENERATED = }")
     print(f"{DATABASE_FILE = }")

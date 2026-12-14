@@ -21,7 +21,7 @@ def database_for(data_dir: Path, project_dir: Path = config.DBT_PROJECT) -> Path
     Any other data folder gets its own DuckDB file inside it, so different data sets never mix
     in the incremental model and in the snapshot.
     """
-    if data_dir.resolve() == config.DATA.resolve():
+    if data_dir.resolve() == config.DATA_FOLDER.resolve():
         return project_dir / config.DATABASE_FILE
     return data_dir / config.DATABASE_FILE
 
@@ -53,7 +53,7 @@ def invoke(args: Sequence[str]) -> None:
 
 
 def run(
-    data_dir: Path = config.DATA,
+    data_dir: Path = config.DATA_FOLDER,
     project_dir: Path = config.DBT_PROJECT,
     database: Path | None = None,
     full_refresh: bool = False,
@@ -74,7 +74,7 @@ def run(
 
 
 def docs(
-    data_dir: Path = config.DATA,
+    data_dir: Path = config.DATA_FOLDER,
     project_dir: Path = config.DBT_PROJECT,
     database: Path | None = None,
 ) -> Path:

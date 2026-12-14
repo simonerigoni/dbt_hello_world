@@ -20,12 +20,12 @@ def build_parser() -> argparse.ArgumentParser:
     add_generate_arguments(generate)
 
     run = commands.add_parser("run", help="run dbt deps and build, then print the gold layer")
-    add_run_arguments(run, default_data=config.DATA)
+    add_run_arguments(run, default_data=config.DATA_FOLDER)
 
     commands.add_parser("lineage", help="draw images/dbt-dag.png and images/dbt-dag.json")
 
     docs = commands.add_parser("docs", help="generate the static docs and open them in the browser")
-    add_docs_arguments(docs, default_data=config.DATA)
+    add_docs_arguments(docs, default_data=config.DATA_FOLDER)
 
     all_ = commands.add_parser("all", help="generate new data, then run the project on it")
     add_generate_arguments(all_)

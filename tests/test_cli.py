@@ -27,9 +27,9 @@ def test_defaults() -> None:
     )
     assert args.loaded_at.isoformat() == "2026-03-01T08:00:00"
     args = cli.build_parser().parse_args(["run"])
-    assert (args.data, args.full_refresh) == (config.DATA, False)
+    assert (args.data, args.full_refresh) == (config.DATA_FOLDER, False)
     args = cli.build_parser().parse_args(["docs"])
-    assert (args.data, args.no_open) == (config.DATA, False)
+    assert (args.data, args.no_open) == (config.DATA_FOLDER, False)
     args = cli.build_parser().parse_args(["docs", "--data", "x", "--no-open"])
     assert (args.data, args.no_open) == (Path("x"), True)
 
@@ -41,7 +41,7 @@ def test_invalid_arguments(argv: list[str]) -> None:
 
 
 def test_generated_data_does_not_overwrite_the_samples() -> None:
-    assert config.GENERATED.resolve() != config.DATA.resolve()
+    assert config.GENERATED.resolve() != config.DATA_FOLDER.resolve()
     assert config.GENERATED.parts[-2:] == ("temp", "data")
 
 
