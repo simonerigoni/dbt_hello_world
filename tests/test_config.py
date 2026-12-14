@@ -1,4 +1,4 @@
-"""Unit tests of the shared constants module."""
+"""Unit tests of the config module."""
 
 import runpy
 
