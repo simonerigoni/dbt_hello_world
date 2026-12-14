@@ -158,7 +158,7 @@ To browse the docs locally, run `uv run dbt-hello-world docs` from the root of t
 
 In the [TODO.md](TODO.md) file you can find the list of tasks and ongoing activities.
 
-## Licensing and acknowledgements
+## Licensing and Acknowledgements
 
 Have a look at [LICENSE.md](LICENSE.md).
 
