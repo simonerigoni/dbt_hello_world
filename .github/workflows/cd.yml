@@ -59,7 +59,7 @@ jobs:
           cp target/static_index.html ../site/index.html
 
       - name: Upload the Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
 
@@ -72,6 +72,6 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    uses: simonerigoni/github/.github/workflows/cd.yml@a9bc78f361fc9e40592ac08f47192a2f30e465c1 # v1.8.1
+    uses: simonerigoni/github/.github/workflows/cd.yml@c91b61f9dcc491e37c7bb8edae3ed668515fd165 # v1.9.0
     with:
       pages: true
