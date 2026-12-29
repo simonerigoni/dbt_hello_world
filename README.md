@@ -146,7 +146,7 @@ Run them from the `dbt_project` folder, prefixed with `uv run`.
 | `dbt docs serve` | Serves the documentation in the browser |
 | `dbt clean` | Deletes the `target` and `dbt_packages` folders |
 
-## Lineage graph
+## Results
 
 The lineage graph of the project, with the same colors as in the dbt docs, from the sources to the exposure and the metrics. It is drawn by `uv run dbt-hello-world lineage`, which also writes `images/dbt-dag.json`, a text description of the graph used by the tests. After changing the project, run it again to update both files.
 
