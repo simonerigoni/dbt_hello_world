@@ -6,6 +6,8 @@
 from datetime import date
 from pathlib import Path
 
+PROJECT_NAME = "dbt_hello_world"
+
 # Paths. The package lives in src/dbt_hello_world, the repository root is two levels up.
 ROOT = Path(__file__).resolve().parents[2]
 DBT_PROJECT = ROOT / "dbt_project"
@@ -71,6 +73,7 @@ COLORS = {
 MANIFEST_SECTIONS = ["nodes", "sources", "semantic_models", "metrics", "exposures"]
 
 if __name__ == "__main__":
+    print(f"{PROJECT_NAME = }")
     print(f"{ROOT = }")
     print(f"{DBT_PROJECT = }")
     print(f"{DATA_FOLDER = }")

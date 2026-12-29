@@ -58,9 +58,11 @@ uv run pytest
 
 ## Code Quality
 
-Code quality is maintained through automated checks and linting using pre-commit. You can change the hooks in `.pre-commit-config.yaml`.
+Code quality is maintained through automated checks and linting using pre-commit.
 
-To trigger the pre-commit hooks without an actual commit you can run `uv run pre-commit run --all-files -v`.
+Pre-commit is a framework for managing and maintaining multi-language pre-commit hooks. A pre-commit hook is a script that runs before a commit operation in a version control system. This allows to shift left code quality checks and remediations. You can change the hooks by updating the file `.pre-commit-config.yaml`.
+
+To trigger the pre-commit hooks without an actual commit you can run `pre-commit run --all-files -v`.
 
 It is also possible to run manually the individual tools:
 
@@ -144,7 +146,7 @@ Run them from the `dbt_project` folder, prefixed with `uv run`.
 | `dbt docs serve` | Serves the documentation in the browser |
 | `dbt clean` | Deletes the `target` and `dbt_packages` folders |
 
-## Lineage graph
+## Results
 
 The lineage graph of the project, with the same colors as in the dbt docs, from the sources to the exposure and the metrics. It is drawn by `uv run dbt-hello-world lineage`, which also writes `images/dbt-dag.json`, a text description of the graph used by the tests. After changing the project, run it again to update both files.
 

@@ -8,6 +8,7 @@ from dbt_hello_world import config
 
 # Printed by `python -m dbt_hello_world.config`, in definition order.
 CONSTANTS = [
+    "PROJECT_NAME",
     "ROOT",
     "DBT_PROJECT",
     "DATA_FOLDER",
